@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>VÔ HẠN VỖ TAY</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="mainMenu">
+  <h1>VÔ HẠN VỖ TAY</h1>
+  <p class="subtitle">Đêm kinh hoàng tại Trường THPT</p>
+  <div class="diff-btns">
+    <button class="diff-btn" data-d="easy" onclick="selectDifficulty('easy')">DỄ</button>
+    <button class="diff-btn active" data-d="normal" onclick="selectDifficulty('normal')">THƯỜNG</button>
+    <button class="diff-btn" data-d="hard" onclick="selectDifficulty('hard')">KHÓ</button>
+  </div>
+  <button class="main-btn" onclick="startGame()">▶ BẮT ĐẦU</button>
+  <button class="main-btn secondary" onclick="startDirectlyAtScene5()">⚡ Vào thẳng Cảnh 5</button>
+  <div class="hint-block">
+    <b>WASD:</b> Đi · <b>Shift:</b> Chạy · <b>C:</b> Cúi · <b>E:</b> Nhặt đồ/Mở cửa · <b>Chuột Phải:</b> Dùi cui · <b>Q:</b> Hồi máu · <b>Space:</b> Bỏ qua thoại
+  </div>
+</div>
+
+<div id="hud" class="hidden">
+  <!-- Thanh nhiệm vụ đã dời lên góc phải -->
+  <div id="objective-box">
+    <div style="font-size:11px; color:#8899aa; letter-spacing:1px; margin-bottom:4px;">NHIỆM VỤ HIỆN TẠI</div>
+    <div id="objective"></div>
+  </div>
+
+  <div class="bar-wrap left-top">
+    <div class="bar-label">THỂ LỰC</div>
+    <div class="bar-outer"><div id="staminaBar" class="bar-fill green"></div></div>
+    <div class="bar-label" style="margin-top:6px;">TIẾNG ĐỘNG</div>
+    <div class="bar-outer"><div id="noiseBar" class="bar-fill orange"></div></div>
+  </div>
+
+  <div id="status">
+    <span id="stCrouch" class="badge off">🤏 CÚI</span>
+    <span id="stHidden" class="badge off">🫥 ẨN</span>
+    <span id="stTrap" class="badge off">⚠ BẪY <span id="trapTimer">0</span>s</span>
+    <span id="stExposed" class="badge off">🔴 LỘ</span>
+  </div>
+
+  <div id="batonWrap">
+    <div id="batonText">SẴN SÀNG</div>
+    <div class="bar-outer small"><div id="batonBar" class="bar-fill cyan"></div></div>
+  </div>
+
+  <div id="inv">
+    <div id="slot0" class="slot"></div><div id="slot1" class="slot"></div>
+    <div id="slot2" class="slot"></div><div id="slot3" class="slot"></div>
+  </div>
+
+  <!-- Sổ tay đã được dời xuống dưới thanh thể lực -->
+  <div id="notebook" class="collapsed">
+    <h3>📒 SỔ TAY</h3>
+    <div id="notesList"></div>
+  </div>
+
+  <div id="prompt"></div>
+  <div id="message"></div>
+  <div id="vignette"></div>
+</div>
+
+<div id="cutscene" class="hidden">
+  <div class="dialog-box">
+    <div id="dialogName"></div>
+    <div id="dialogText"></div>
+    <div class="dialog-hint">[Space] tiếp tục</div>
+  </div>
+</div>
+
+<div id="computerModal" class="hidden">
+  <div class="modal-content">
+    <h2>💻 MÁY TÍNH THƯ VIỆN</h2>
+    <p id="computerHint"></p>
+    <input id="computerInput" type="text" maxlength="4" autocomplete="off">
+    <div id="computerError"></div>
+    <div class="modal-btns">
+      <button onclick="submitComputerPassword()">GỬI</button>
+      <button class="secondary" onclick="closeComputerModal()">ĐÓNG</button>
+    </div>
+  </div>
+</div>
+
+<div id="endScreen" class="hidden">
+  <h1 id="endTitle"></h1>
+  <p id="endText"></p>
+  <button onclick="retryGame()">↻ CHƠI LẠI</button>
+</div>
+<div id="flashOverlay"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="audio.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
